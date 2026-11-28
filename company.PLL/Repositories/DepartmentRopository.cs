@@ -12,9 +12,9 @@ namespace company.PLL.Repositories
 
         private readonly CompanyDbContext _context;
 
-        public DepartmentRopository()
+        public DepartmentRopository(CompanyDbContext context)
         {
-            _context = new CompanyDbContext();
+            _context = context;
         }
 
         public int Add(Department department)

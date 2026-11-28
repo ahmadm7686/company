@@ -9,9 +9,7 @@ namespace company.DAL.Data.Contexts
 {
     public class CompanyDbContext : DbContext 
     {
-
-
-        public CompanyDbContext() : base()
+        public CompanyDbContext(DbContextOptions<CompanyDbContext> options) : base(options)
         {
 
         }
@@ -21,11 +19,11 @@ namespace company.DAL.Data.Contexts
             base.OnModelCreating(modelBuilder);
         }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        /* override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer("Server=.;Database=CompanyDb;Trusted_Connection=True;");
         }
-
+        */
 
         public DbSet<Department> Departments { get; set; }
     }
