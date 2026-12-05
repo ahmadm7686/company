@@ -59,7 +59,7 @@ namespace company.PL.Controllers
         }
 
         [HttpGet]
-        public IActionResult Details(int? id)
+        public IActionResult Details(int? id , string viewName = "Details")
         {
             if (id == null)
             {
@@ -73,13 +73,13 @@ namespace company.PL.Controllers
                 return NotFound(new { StatusCode = 404, Message = $"Department with Id {id} is not found" });
             }
 
-            return View(Department);
+            return View(viewName, Department);
 
         }
         [HttpGet]
         public IActionResult Edit(int? id)
-
-        {
+       {
+            /*
             if (id == null)
             {
                 return BadRequest("invalid id");
@@ -91,9 +91,9 @@ namespace company.PL.Controllers
             {
                 return BadRequest(new { statusCode = 404, message = $"Department with Id {id} is not found" });
             }
+        */
 
-
-            return View(Department);
+            return Details( id, "Edit");
         }
 
         [HttpPost]
@@ -118,12 +118,14 @@ namespace company.PL.Controllers
         [HttpGet]
         public IActionResult Delete(int? id)
         {
+            /*
             if (id == null) { return BadRequest("Invalid id"); }
 
             var department = _departmentRepository.Get(id.Value);
             if (department == null) { return NotFound("Department not found"); }
 
-            return View(department);
+           */
+            return Details(id, "Delete");
 
         }
 
