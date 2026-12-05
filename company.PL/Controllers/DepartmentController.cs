@@ -11,8 +11,8 @@ namespace company.PL.Controllers
 
         private readonly IDepartmentRepository _departmentRepository;
 
-        public DepartmentController(IDepartmentRepository departmentRepository ) 
-        { 
+        public DepartmentController(IDepartmentRepository departmentRepository)
+        {
             _departmentRepository = departmentRepository;
 
         }
@@ -20,7 +20,7 @@ namespace company.PL.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            
+
             var departments = _departmentRepository.GetAll();
 
             return View(departments);
@@ -48,16 +48,103 @@ namespace company.PL.Controllers
 
                 int count = _departmentRepository.Add(Department);
 
-                if(count > 0 )
+                if (count > 0)
                 {
                     return RedirectToAction(nameof(Index));
-                }   
-                
+                }
+
             }
 
             return View();
         }
 
+        [HttpGet]
+        public IActionResult Details(int? id)
+        {
+            if (id == null)
+            {
+                return BadRequest("invalid id");
+            }
 
+            var Department = _departmentRepository.Get(id.Value);
+
+            if (Department == null)
+            {
+                return NotFound(new { StatusCode = 404, Message = $"Department with Id {id} is not found" });
+            }
+
+            return View(Department);
+
+        }
+        [HttpGet]
+        public IActionResult Edit(int? id)
+
+        {
+            if (id == null)
+            {
+                return BadRequest("invalid id");
+
+            }
+
+            var Department = _departmentRepository.Get(id.Value);
+            if (Department == null)
+            {
+                return BadRequest(new { statusCode = 404, message = $"Department with Id {id} is not found" });
+            }
+
+
+            return View(Department);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit([FromRoute] int id, Department department)
+        {
+            if (ModelState.IsValid)
+            {
+                if (id != department.Id) return BadRequest("Invalid Id");
+                var count = _departmentRepository.Update(department);
+                if (count > 0)
+                {
+                    return RedirectToAction(nameof(Index));
+
+                }
+            }
+            return View(department);
+
+        }
+
+
+        [HttpGet]
+        public IActionResult Delete(int? id)
+        {
+            if (id == null) { return BadRequest("Invalid id"); }
+
+            var department = _departmentRepository.Get(id.Value);
+            if (department == null) { return NotFound("Department not found"); }
+
+            return View(department);
+
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Delete([FromRoute] int id, Department department)
+        {
+            if (ModelState.IsValid)
+            {
+
+                if (department.Id != id) { return BadRequest("Invalid department id"); }
+                int count = _departmentRepository.Delete(department);
+                if (count > 0)
+                {
+                    return RedirectToAction(nameof(Index));
+                }
+
+            }
+
+            return View();
+        }
     }
 }

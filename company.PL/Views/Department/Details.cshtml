@@ -1,0 +1,35 @@
+﻿@model Department
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Department Details</h1>
+
+<br />
+<br />
+
+<div>
+    <div>
+        <label asp-for="Code" class="form-label"></label>
+        <input asp-for="Code" class="form-control" readonly />
+        
+    </div>
+    <div>
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" readonly />
+       
+    </div>
+    <div>
+        <label asp-for="CreatAt" class="form-label"></label>
+        <input asp-for="CreatAt" class="form-control" readonly />
+       
+    </div>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+        <a asp-action="Index" class="btn btn-light">Back to List</a>
+    </div>
+
+
+</div>
+
