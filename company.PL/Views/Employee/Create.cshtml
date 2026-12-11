@@ -1,0 +1,70 @@
+﻿ @model CreateEmployeeDto
+
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+
+<h1>Create Employee</h1>
+<br />
+<br />
+
+<form asp-action="Create">
+    <div class="my-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control"/>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="my-3">
+        <label asp-for="Age" class="form-label"></label>
+        <input asp-for="Age" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+    <div class="my-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="my-3">
+        <label asp-for="Phone" class="form-label"></label>
+        <input asp-for="Phone" class="form-control" />
+        <span asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+    <div class="my-3">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+    <div class="my-3">
+        <label asp-for="Salary" class="form-label"></label>
+        <input asp-for="Salary" class="form-control" />
+        <span asp-validation-for="Salary" class="text-danger"></span>
+    </div>
+    <div class="my-3">
+        <label asp-for="IsActive" class="form-check-label"></label>
+        <input asp-for="IsActive" class="form-check-input" />
+        
+    </div>
+    <div class="my-3">
+        <label asp-for="IsDeleted" class="form-check-label"></label>
+        <input asp-for="IsDeleted" class="form-check-input" />
+        
+    </div>
+    <div class="my-3">
+        <label asp-for="HiringDate" class="form-label"></label>
+        <input asp-for="HiringDate" class="form-control" />
+        <span asp-validation-for="HiringDate" class="text-danger"></span>
+    </div>
+    <div class="my-3">
+        <label asp-for="CreatAt" class="form-label"></label>
+        <input asp-for="CreatAt" class="form-control" />
+        <span asp-validation-for="CreatAt" class="text-danger"></span>
+    </div>
+    <div>
+        <input type="submit" value="Create" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-light">Back to List</a>
+    </div>
+
+
+</form>
