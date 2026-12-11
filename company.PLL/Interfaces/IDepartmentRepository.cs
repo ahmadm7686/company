@@ -6,8 +6,8 @@ using System.Text;
 
 namespace company.PLL.Interfaces
 {
-    public interface IDepartmentRepository
-    {
+    public interface IDepartmentRepository : IGenaricRepository<Department>
+    { /*
         IEnumerable<Department> GetAll();
         Department? Get(int id);
         int Add(Department department);
@@ -15,6 +15,6 @@ namespace company.PLL.Interfaces
         int Delete(Department derpartment);
 
 
-
+        */
     }
 }
