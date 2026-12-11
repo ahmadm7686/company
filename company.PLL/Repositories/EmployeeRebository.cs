@@ -7,42 +7,48 @@ using System.Text;
 
 namespace company.PLL.Repositories
 {
-    public class EmployeeRebository : IEmployeeRebository
-    {
-       public readonly CompanyDbContext _context;
-       
-       public EmployeeRebository(CompanyDbContext context)
+    public class EmployeeRebository : GenaricRepository<Employee>, IEmployeeRebository
+    { 
+
+        public EmployeeRebository(CompanyDbContext context) : base(context)
         {
-            _context = context;
-        }
-        public int AddEmployee(Employee employee)
-        {
-            _context.Employees.Add(employee);
-            return _context.SaveChanges();
         }
 
-        public int DeleteEmployee(Employee employee)
-        {
-            _context.Employees.Remove(employee);
-            return _context.SaveChanges();
-        }               
-        
+        /*
+        public readonly CompanyDbContext _context;
 
-        public IEnumerable<Employee> GetAll()
-        {
-            return _context.Employees.ToList();
-        }
+        public EmployeeRebository(CompanyDbContext context)
+         {
+             _context = context;
+         }
+         public int AddEmployee(Employee employee)
+         {
+             _context.Employees.Add(employee);
+             return _context.SaveChanges();
+         }
 
-        public Employee? GetEmployee(int id)
-        {
-            return _context.Employees.Find(id);
-        }
+         public int DeleteEmployee(Employee employee)
+         {
+             _context.Employees.Remove(employee);
+             return _context.SaveChanges();
+         }               
 
-        public int UpdateEmployee(Employee employee)
-        {
-            _context.Employees.Update(employee);
-            return _context.SaveChanges();
-        }
-        
+
+         public IEnumerable<Employee> GetAll()
+         {
+             return _context.Employees.ToList();
+         }
+
+         public Employee? GetEmployee(int id)
+         {
+             return _context.Employees.Find(id);
+         }
+
+         public int UpdateEmployee(Employee employee)
+         {
+             _context.Employees.Update(employee);
+             return _context.SaveChanges();
+         }
+         */
     }
 }

@@ -7,9 +7,12 @@ using System.Text;
 
 namespace company.PLL.Repositories
 {
-    public class DepartmentRopository : IDepartmentRepository
+    public class DepartmentRopository : GenaricRepository<Department>,IDepartmentRepository
     {
-
+        public DepartmentRopository(CompanyDbContext context) : base(context)
+        {
+        }
+        /*
         private readonly CompanyDbContext _context;
 
         public DepartmentRopository(CompanyDbContext context)
@@ -45,5 +48,7 @@ namespace company.PLL.Repositories
             _context.Departments.Update(department);
             return _context.SaveChanges();
         }
+        */
     }
+
 }

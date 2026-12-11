@@ -4,9 +4,8 @@ using System.Text;
 
 namespace company.DAL.Models
 {
-    public class Employee
-    {
-        public int Id { get; set; }
+    public class Employee : BaseEntity
+    { 
         public string Name { get; set; }
         public int? Age { get; set; }
         public string Email { get; set; }
