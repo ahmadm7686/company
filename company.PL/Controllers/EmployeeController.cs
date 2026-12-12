@@ -64,17 +64,11 @@ namespace company.PL.Controllers
         [HttpGet]
         public IActionResult Details(int? id, string viewName = "Details")
         {
-            if (id == null)
-            {
-                return BadRequest("invalid id");
-            }
-
+            if (id == null) { return BadRequest("invalid id"); }
+ 
             var Employee = _employeeRepository.Get(id.Value);
 
-            if (Employee == null)
-            {
-                return NotFound(new { StatusCode = 404, Message = $"Employee with Id {id} is not found" });
-            }
+            if (Employee == null) { return NotFound(new { StatusCode = 404, Message = $"Employee with Id {id} is not found" }); }
 
             return View(viewName, Employee);
 
@@ -82,38 +76,60 @@ namespace company.PL.Controllers
         [HttpGet]
         public IActionResult Edit(int? id)
         {
-            /*
-            if (id == null)
+            
+            if (id == null) { return BadRequest("invalid id"); }
+
+            var Employee = _employeeRepository.Get(id.Value);
+            if (Employee == null) { return BadRequest(new { statusCode = 404, message = $"Employee with Id {id} is not found" }); }
+
+            var EmployeeDto = new CreateEmployeeDto()
             {
-                return BadRequest("invalid id");
+                Name = Employee.Name,
+                Age = Employee.Age,
+                Email = Employee.Email,
+                Phone = Employee.Phone,
+                Address = Employee.Address,
+                Salary = Employee.Salary,
+                IsActive = Employee.IsActive,
+                IsDeleted = Employee.IsDeleted,
+                HiringDate = Employee.HiringDate,
+                CreatAt = Employee.CreatAt
+            };
 
-            }
-
-            var Department = _departmentRepository.Get(id.Value);
-            if (Department == null)
-            {
-                return BadRequest(new { statusCode = 404, message = $"Department with Id {id} is not found" });
-            }
-        */
-
-            return Details(id, "Edit");
+            return View(EmployeeDto);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit([FromRoute] int id, Employee employee)
+        public IActionResult Edit([FromRoute] int id, CreateEmployeeDto Model)
         {
             if (ModelState.IsValid)
             {
-                if (id != employee.Id) return BadRequest("Invalid Id");
-                var count = _employeeRepository.Update(employee);
+                // if (Model.Id != id) { return BadRequest("Invalid employee id"); }
+                var Employee = new Employee()
+                {
+                    Id = id,
+                    Name = Model.Name,
+                    Age = Model.Age,
+                    Email = Model.Email,
+                    Phone = Model.Phone,
+                    Address = Model.Address,
+                    Salary = Model.Salary,
+                    IsActive = Model.IsActive,
+                    IsDeleted = Model.IsDeleted,
+                    HiringDate = Model.HiringDate,
+                    CreatAt = Model.CreatAt
+                };
+
+
+                var count = _employeeRepository.Update(Employee);
                 if (count > 0)
                 {
                     return RedirectToAction(nameof(Index));
 
                 }
             }
-            return View(employee);
+            return View(Model);
 
         }
 

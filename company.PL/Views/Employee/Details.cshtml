@@ -4,45 +4,13 @@
     ViewData["Title"] = "Details";
 }
 
-<h1>Department Details</h1>
+<h1>Employee Details</h1>
 
 <br />
 <br />
 
 <div>
-    <div>
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" readonly />     
-    </div>
-    <div>
-        <label asp-for="Age" class="form-label"></label>
-        <input asp-for="Age" class="form-control" readonly />
-    </div>
-    <div>
-        <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" class="form-control" readonly />
-    </div>
-    <div>
-        <label asp-for="Phone" class="form-label"></label>
-        <input asp-for="Phone" class="form-control" readonly />
-    </div>
-    <div>
-        <label asp-for="Address" class="form-label"></label>
-        <input asp-for="Address" class="form-control" readonly />
-    </div>
-    <div>
-        <label asp-for="Salary" class="form-label"></label>
-        <input asp-for="Salary" class="form-control" readonly />
-    </div>
-    <div>
-        <label asp-for="HiringDate" class="form-label"></label>
-        <input asp-for="HiringDate" class="form-control" readonly />
-    </div>
-    <div>
-        <label asp-for="CreatAt" class="form-label"></label>
-        <input asp-for="CreatAt" class="form-control" readonly />
-       
-    </div>
+    <partial name="EmployeePartialView/_DeleteDetailsPartialView" model="Model" />
     <div>
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
         <a asp-action="Index" class="btn btn-light">Back to List</a>
