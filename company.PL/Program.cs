@@ -1,4 +1,8 @@
+using AutoMapper;
 using company.DAL.Data.Contexts;
+using company.DAL.Models;
+using company.PL.Mapping;
+using company.PL.Services;
 using company.PLL.Interfaces;
 using company.PLL.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -10,6 +14,12 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<IDepartmentRepository,DepartmentRopository>();
 builder.Services.AddScoped<IEmployeeRebository,EmployeeRebository>();
+builder.Services.AddAutoMapper(M => M.AddProfile(new EmployeeProfile())); 
+
+
+builder.Services.AddScoped<IScopedService, ScopedService>(); //per request 
+builder.Services.AddSingleton<ISingeltonService, SingeltonService>();// per application
+builder.Services.AddTransient<ITransentService, TransentService>(); //per operation
 
 builder.Services.AddDbContext<CompanyDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

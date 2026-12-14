@@ -1,26 +1,40 @@
-﻿using company.DAL.Models;
+﻿using AutoMapper;
+using company.DAL.Models;
 using company.PL.Dtos;
 using company.PLL.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 namespace company.PL.Controllers
 {
     public class EmployeeController : Controller
     {
         private readonly IEmployeeRebository _employeeRepository;
-        private readonly IDepartmentRepository _departmentRepository;
+       // private readonly IDepartmentRepository _departmentRepository;
+        private readonly IMapper _mapper;
 
-        public EmployeeController(IEmployeeRebository employeeRepository , IDepartmentRepository departmentRepository)
+        public EmployeeController(IEmployeeRebository employeeRepository , IMapper mapper )
         {
             _employeeRepository = employeeRepository;
-            _departmentRepository = departmentRepository;
+         
+            _mapper = mapper;
         }
 
         [HttpGet]
-        public IActionResult Index()
+        public IActionResult Index(string? search)
         {
+            //reference from class can refer to object from child or something
+            IEnumerable<Employee> employees;
 
-            var employees = _employeeRepository.GetAll();
+            if (string.IsNullOrEmpty(search))
+            {
+                 employees = _employeeRepository.GetAll();
+
+            }
+            else
+            {
+                 employees = _employeeRepository.GetByName(search);
+            }     
 
             return View(employees);
 
@@ -29,8 +43,8 @@ namespace company.PL.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            var departments = _departmentRepository.GetAll();
-            ViewData["Departments"] = departments;
+            //var departments = _departmentRepository.GetAll();
+            //ViewData["Departments"] = departments;
 
             return View();
         }
@@ -40,20 +54,7 @@ namespace company.PL.Controllers
         {
             if (ModelState.IsValid)
             {
-                var Employee = new Employee()
-                {
-                    Name = Model.Name,
-                    Age = Model.Age,
-                    Email = Model.Email,
-                    Phone = Model.Phone,
-                    Address = Model.Address,
-                    Salary = Model.Salary,
-                    IsActive = Model.IsActive,
-                    IsDeleted = Model.IsDeleted,
-                    HiringDate = Model.HiringDate,
-                    CreatAt = Model.CreatAt,
-                    DepartmentId = Model.DepartmentId
-                };
+                var Employee = _mapper.Map<Employee>(Model);
 
                 int count = _employeeRepository.Add(Employee);
 
@@ -86,28 +87,15 @@ namespace company.PL.Controllers
         public IActionResult Edit(int? id)
         {
 
-            var departments = _departmentRepository.GetAll();
-            ViewData["Departments"] = departments;
+            //var departments = _departmentRepository.GetAll();
+            //ViewData["Departments"] = departments;
 
             if (id == null) { return BadRequest("invalid id"); }
 
             var Employee = _employeeRepository.Get(id.Value);
             if (Employee == null) { return BadRequest(new { statusCode = 404, message = $"Employee with Id {id} is not found" }); }
 
-            var EmployeeDto = new CreateEmployeeDto()
-            {
-                Name = Employee.Name,
-                Age = Employee.Age,
-                Email = Employee.Email,
-                Phone = Employee.Phone,
-                Address = Employee.Address,
-                Salary = Employee.Salary,
-                IsActive = Employee.IsActive,
-                IsDeleted = Employee.IsDeleted,
-                HiringDate = Employee.HiringDate,
-                CreatAt = Employee.CreatAt,
-                DepartmentId = Employee.DepartmentId
-            };
+            var EmployeeDto = _mapper.Map<CreateEmployeeDto>(Employee);
 
             return View(EmployeeDto);
         }
@@ -119,21 +107,7 @@ namespace company.PL.Controllers
             if (ModelState.IsValid)
             {
                 // if (Model.Id != id) { return BadRequest("Invalid employee id"); }
-                var Employee = new Employee()
-                {
-                    Id = id,
-                    Name = Model.Name,
-                    Age = Model.Age,
-                    Email = Model.Email,
-                    Phone = Model.Phone,
-                    Address = Model.Address,
-                    Salary = Model.Salary,
-                    IsActive = Model.IsActive,
-                    IsDeleted = Model.IsDeleted,
-                    HiringDate = Model.HiringDate,
-                    CreatAt = Model.CreatAt,
-                    DepartmentId = Model.DepartmentId
-                };
+                var Employee = _mapper.Map<Employee>(Model);
 
 
                 var count = _employeeRepository.Update(Employee);
@@ -168,15 +142,15 @@ namespace company.PL.Controllers
         public IActionResult Delete([FromRoute] int id, Employee employee)
         {
 
-            var errors = ModelState
+           /* var errors = ModelState
             .Where(x => x.Value.Errors.Count > 0)
             .Select(x => new
             {
             Property = x.Key,
             Errors = x.Value.Errors.Select(e => e.ErrorMessage).ToList()
              })
-            .ToList();
-            if (ModelState.IsValid)
+            .ToList(); */
+            if (ModelState.IsValid)  
             {
 
                 if (employee.Id != id) { return BadRequest("Invalid employee id"); }
