@@ -16,16 +16,16 @@ namespace company.PLL.Repositories
         {
             _Context = context;
         }
-        public int Add(T model)
+        public void Add(T model)
         {
             _Context.Set<T>().Add(model);
-            return _Context.SaveChanges();
+            
         }
 
-        public int Delete(T model)
+        public void Delete(T model)
         {
             _Context.Set<T>().Remove(model);
-            return _Context.SaveChanges();
+            
         }
 
         public T? Get(int id)
@@ -46,10 +46,10 @@ namespace company.PLL.Repositories
             return _Context.Set<T>().ToList();
         }
 
-        public int Update(T model)
+        public void Update(T model)
         {
             _Context.Set<T>().Update(model);
-            return _Context.SaveChanges();
+            
         }
     }
 }

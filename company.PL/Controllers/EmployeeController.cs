@@ -9,13 +9,14 @@ namespace company.PL.Controllers
 {
     public class EmployeeController : Controller
     {
-        private readonly IEmployeeRebository _employeeRepository;
-       // private readonly IDepartmentRepository _departmentRepository;
+        //private readonly IEmployeeRebository _employeeRepository;
+        // private readonly IDepartmentRepository _departmentRepository;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public EmployeeController(IEmployeeRebository employeeRepository , IMapper mapper )
+        public EmployeeController(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _employeeRepository = employeeRepository;
+            _unitOfWork = unitOfWork;
          
             _mapper = mapper;
         }
@@ -28,12 +29,12 @@ namespace company.PL.Controllers
 
             if (string.IsNullOrEmpty(search))
             {
-                 employees = _employeeRepository.GetAll();
+                 employees = _unitOfWork.EmployeeRepository.GetAll();
 
             }
             else
             {
-                 employees = _employeeRepository.GetByName(search);
+                 employees = _unitOfWork.EmployeeRepository.GetByName(search);
             }     
 
             return View(employees);
@@ -56,7 +57,8 @@ namespace company.PL.Controllers
             {
                 var Employee = _mapper.Map<Employee>(Model);
 
-                int count = _employeeRepository.Add(Employee);
+                 _unitOfWork.EmployeeRepository.Add(Employee);
+                var count = _unitOfWork.Complete();
 
                 if (count > 0)
                 {
@@ -76,7 +78,7 @@ namespace company.PL.Controllers
 
             if (id == null) { return BadRequest("invalid id"); }
  
-            var Employee = _employeeRepository.Get(id.Value);
+            var Employee = _unitOfWork.EmployeeRepository.Get(id.Value);
 
             if (Employee == null) { return NotFound(new { StatusCode = 404, Message = $"Employee with Id {id} is not found" }); }
 
@@ -92,7 +94,7 @@ namespace company.PL.Controllers
 
             if (id == null) { return BadRequest("invalid id"); }
 
-            var Employee = _employeeRepository.Get(id.Value);
+            var Employee = _unitOfWork.EmployeeRepository.Get(id.Value);
             if (Employee == null) { return BadRequest(new { statusCode = 404, message = $"Employee with Id {id} is not found" }); }
 
             var EmployeeDto = _mapper.Map<CreateEmployeeDto>(Employee);
@@ -108,9 +110,10 @@ namespace company.PL.Controllers
             {
                 // if (Model.Id != id) { return BadRequest("Invalid employee id"); }
                 var Employee = _mapper.Map<Employee>(Model);
+                Employee.Id = id;
 
-
-                var count = _employeeRepository.Update(Employee);
+                _unitOfWork.EmployeeRepository.Update(Employee);
+                var count = _unitOfWork.Complete();
                 if (count > 0)
                 {
                     return RedirectToAction(nameof(Index));
@@ -154,7 +157,8 @@ namespace company.PL.Controllers
             {
 
                 if (employee.Id != id) { return BadRequest("Invalid employee id"); }
-                int count = _employeeRepository.Delete(employee);
+                _unitOfWork.EmployeeRepository.Delete(employee);
+                var count = _unitOfWork.Complete();
                 if (count > 0)
                 {
                     return RedirectToAction(nameof(Index));
