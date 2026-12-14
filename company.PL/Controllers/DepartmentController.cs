@@ -9,11 +9,12 @@ namespace company.PL.Controllers
     public class DepartmentController : Controller
     {
 
-        private readonly IDepartmentRepository _departmentRepository;
+     // private readonly IDepartmentRepository _departmentRepository;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public DepartmentController(IDepartmentRepository departmentRepository)
+        public DepartmentController(IUnitOfWork unitOfWork)
         {
-            _departmentRepository = departmentRepository;
+            _unitOfWork = unitOfWork;
 
         }
 
@@ -21,7 +22,7 @@ namespace company.PL.Controllers
         public IActionResult Index()
         {
 
-            var departments = _departmentRepository.GetAll();
+            var departments = _unitOfWork.DepartmentRepository.GetAll();
 
             return View(departments);
 
@@ -46,7 +47,8 @@ namespace company.PL.Controllers
 
                 };
 
-                int count = _departmentRepository.Add(Department);
+                _unitOfWork.DepartmentRepository.Add(Department);
+                var count = _unitOfWork.Complete();
 
                 if (count > 0)
                 {
@@ -66,7 +68,7 @@ namespace company.PL.Controllers
                 return BadRequest("invalid id");
             }
 
-            var Department = _departmentRepository.Get(id.Value);
+            var Department = _unitOfWork.DepartmentRepository.Get(id.Value);
 
             if (Department == null)
             {
@@ -103,7 +105,8 @@ namespace company.PL.Controllers
             if (ModelState.IsValid)
             {
                 if (id != department.Id) return BadRequest("Invalid Id");
-                var count = _departmentRepository.Update(department);
+                _unitOfWork.DepartmentRepository.Update(department);
+                var count = _unitOfWork.Complete();
                 if (count > 0)
                 {
                     return RedirectToAction(nameof(Index));
@@ -138,7 +141,8 @@ namespace company.PL.Controllers
             {
 
                 if (department.Id != id) { return BadRequest("Invalid department id"); }
-                int count = _departmentRepository.Delete(department);
+                _unitOfWork.DepartmentRepository.Delete(department);
+                var count = _unitOfWork.Complete();
                 if (count > 0)
                 {
                     return RedirectToAction(nameof(Index));

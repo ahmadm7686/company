@@ -8,6 +8,7 @@ namespace company.PL.Controllers
 {
     public class HomeController : Controller
     {
+        /*
         private readonly ILogger<HomeController> _logger;
 
         public readonly IScopedService ScopedService01;
@@ -48,7 +49,7 @@ namespace company.PL.Controllers
 
             return sb.ToString();
         }
-
+        */
         public IActionResult Index()
         {
             return View();
