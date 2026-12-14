@@ -30,5 +30,10 @@ namespace company.PL.Dtos
         [DisplayName("Created At")]
         public DateTime CreatAt { get; set; }
 
+
+        [DisplayName("Department")]
+        public int? DepartmentId { get; set; }
+
+
     }
 }

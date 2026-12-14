@@ -16,6 +16,10 @@ namespace company.DAL.Models
         public bool IsDeleted { get; set; }
         public DateTime HiringDate { get; set; }
         public DateTime CreatAt { get; set; }
+        // remember that 
+        public int? DepartmentId { get; set; }
+        public Department? Department { get; set; }
+
 
 
 

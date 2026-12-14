@@ -3,6 +3,7 @@
 
 @{
     ViewData["Title"] = "Create";
+    
 }
 
 
@@ -12,7 +13,7 @@
 
 <form asp-action="Create">
 
-    <partial name="EmployeePartialView/_CreatEditPartialView" model="Model" />
+    <partial name="EmployeePartialView/_CreatEditPartialView" model="Model" view-data="ViewData" />
 
     <div>
         <input type="submit" value="Create" class="btn btn-primary" />

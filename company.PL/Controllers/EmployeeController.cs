@@ -8,10 +8,12 @@ namespace company.PL.Controllers
     public class EmployeeController : Controller
     {
         private readonly IEmployeeRebository _employeeRepository;
+        private readonly IDepartmentRepository _departmentRepository;
 
-        public EmployeeController(IEmployeeRebository employeeRepository)
+        public EmployeeController(IEmployeeRebository employeeRepository , IDepartmentRepository departmentRepository)
         {
             _employeeRepository = employeeRepository;
+            _departmentRepository = departmentRepository;
         }
 
         [HttpGet]
@@ -27,6 +29,9 @@ namespace company.PL.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            var departments = _departmentRepository.GetAll();
+            ViewData["Departments"] = departments;
+
             return View();
         }
 
@@ -46,24 +51,28 @@ namespace company.PL.Controllers
                     IsActive = Model.IsActive,
                     IsDeleted = Model.IsDeleted,
                     HiringDate = Model.HiringDate,
-                    CreatAt = Model.CreatAt
+                    CreatAt = Model.CreatAt,
+                    DepartmentId = Model.DepartmentId
                 };
 
                 int count = _employeeRepository.Add(Employee);
 
                 if (count > 0)
                 {
+                    TempData["Message"] = "Employee created successfully";
                     return RedirectToAction(nameof(Index));
                 }
 
             }
 
-            return View();
+            return View(Model);
         }
 
         [HttpGet]
         public IActionResult Details(int? id, string viewName = "Details")
         {
+            
+
             if (id == null) { return BadRequest("invalid id"); }
  
             var Employee = _employeeRepository.Get(id.Value);
@@ -76,7 +85,10 @@ namespace company.PL.Controllers
         [HttpGet]
         public IActionResult Edit(int? id)
         {
-            
+
+            var departments = _departmentRepository.GetAll();
+            ViewData["Departments"] = departments;
+
             if (id == null) { return BadRequest("invalid id"); }
 
             var Employee = _employeeRepository.Get(id.Value);
@@ -93,7 +105,8 @@ namespace company.PL.Controllers
                 IsActive = Employee.IsActive,
                 IsDeleted = Employee.IsDeleted,
                 HiringDate = Employee.HiringDate,
-                CreatAt = Employee.CreatAt
+                CreatAt = Employee.CreatAt,
+                DepartmentId = Employee.DepartmentId
             };
 
             return View(EmployeeDto);
@@ -118,7 +131,8 @@ namespace company.PL.Controllers
                     IsActive = Model.IsActive,
                     IsDeleted = Model.IsDeleted,
                     HiringDate = Model.HiringDate,
-                    CreatAt = Model.CreatAt
+                    CreatAt = Model.CreatAt,
+                    DepartmentId = Model.DepartmentId
                 };
 
 
@@ -153,6 +167,15 @@ namespace company.PL.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Delete([FromRoute] int id, Employee employee)
         {
+
+            var errors = ModelState
+            .Where(x => x.Value.Errors.Count > 0)
+            .Select(x => new
+            {
+            Property = x.Key,
+            Errors = x.Value.Errors.Select(e => e.ErrorMessage).ToList()
+             })
+            .ToList();
             if (ModelState.IsValid)
             {
 

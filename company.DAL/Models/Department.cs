@@ -11,6 +11,8 @@ namespace company.DAL.Models
 
         public DateTime CreatAt { get; set; }
 
+        public List<Employee> ? Employees { get; set; }
+
 
     }
 }
