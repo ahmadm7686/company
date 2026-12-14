@@ -6,7 +6,10 @@ using System.Text;
 namespace company.PLL.Interfaces
 {
     public interface IEmployeeRebository : IGenaricRepository<Employee>
-    { /*
+    { 
+        List<Employee> GetByName(string name);
+
+        /*
         IEnumerable<Employee> GetAll(); 
         Employee? GetEmployee(int id);
 

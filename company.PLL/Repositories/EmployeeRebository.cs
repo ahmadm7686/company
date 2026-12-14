@@ -1,6 +1,7 @@
 ﻿using company.DAL.Data.Contexts;
 using company.DAL.Models;
 using company.PLL.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -8,10 +9,19 @@ using System.Text;
 namespace company.PLL.Repositories
 {
     public class EmployeeRebository : GenaricRepository<Employee>, IEmployeeRebository
-    { 
+    {
+
+        public readonly CompanyDbContext _context;
 
         public EmployeeRebository(CompanyDbContext context) : base(context)
         {
+            _context = context;
+        }
+
+        public List<Employee> GetByName(string name)
+        {
+            return _context.Employees.Include(e => e.Department).Where(e => e.Name.ToLower().Contains(name.ToLower())).ToList();
+                
         }
 
         /*
