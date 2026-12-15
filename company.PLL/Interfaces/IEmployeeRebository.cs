@@ -7,7 +7,7 @@ namespace company.PLL.Interfaces
 {
     public interface IEmployeeRebository : IGenaricRepository<Employee>
     { 
-        List<Employee> GetByName(string name);
+       Task <List<Employee>> GetByNameAsync(string name);
 
         /*
         IEnumerable<Employee> GetAll(); 

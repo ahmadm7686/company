@@ -4,12 +4,12 @@ using System.Text;
 
 namespace company.PLL.Interfaces
 {
-    public interface IUnitOfWork : IDisposable
+    public interface IUnitOfWork : IAsyncDisposable
     {
         IDepartmentRepository DepartmentRepository { get; }
         IEmployeeRebository EmployeeRepository   { get;  }
 
-        int Complete();
+        Task<int> CompleteAsync();
 
 
     }

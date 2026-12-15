@@ -19,10 +19,10 @@ namespace company.PL.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
 
-            var departments = _unitOfWork.DepartmentRepository.GetAll();
+            var departments = await _unitOfWork.DepartmentRepository.GetAllAsync();
 
             return View(departments);
 
@@ -35,7 +35,7 @@ namespace company.PL.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(CreatDepartmentDto Model)
+        public async Task<IActionResult> Create(CreatDepartmentDto Model)
         {
             if (ModelState.IsValid)
             {
@@ -47,8 +47,8 @@ namespace company.PL.Controllers
 
                 };
 
-                _unitOfWork.DepartmentRepository.Add(Department);
-                var count = _unitOfWork.Complete();
+               await _unitOfWork.DepartmentRepository.AddAsync(Department);
+               var count = await _unitOfWork.CompleteAsync();
 
                 if (count > 0)
                 {
@@ -61,14 +61,14 @@ namespace company.PL.Controllers
         }
 
         [HttpGet]
-        public IActionResult Details(int? id , string viewName = "Details")
+        public async Task< IActionResult> Details(int? id , string viewName = "Details")
         {
             if (id == null)
             {
                 return BadRequest("invalid id");
             }
 
-            var Department = _unitOfWork.DepartmentRepository.Get(id.Value);
+            var Department = await _unitOfWork.DepartmentRepository.GetAsync(id.Value);
 
             if (Department == null)
             {
@@ -79,7 +79,7 @@ namespace company.PL.Controllers
 
         }
         [HttpGet]
-        public IActionResult Edit(int? id)
+        public async Task<IActionResult> Edit(int? id)
        {
             /*
             if (id == null)
@@ -95,18 +95,18 @@ namespace company.PL.Controllers
             }
         */
 
-            return Details( id, "Edit");
+            return await Details( id, "Edit");
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit([FromRoute] int id, Department department)
+        public async Task<IActionResult> Edit([FromRoute] int id, Department department)
         {
             if (ModelState.IsValid)
             {
                 if (id != department.Id) return BadRequest("Invalid Id");
                 _unitOfWork.DepartmentRepository.Update(department);
-                var count = _unitOfWork.Complete();
+                var count = await _unitOfWork.CompleteAsync();
                 if (count > 0)
                 {
                     return RedirectToAction(nameof(Index));
@@ -119,7 +119,7 @@ namespace company.PL.Controllers
 
 
         [HttpGet]
-        public IActionResult Delete(int? id)
+        public async Task<IActionResult> Delete(int? id)
         {
             /*
             if (id == null) { return BadRequest("Invalid id"); }
@@ -128,21 +128,21 @@ namespace company.PL.Controllers
             if (department == null) { return NotFound("Department not found"); }
 
            */
-            return Details(id, "Delete");
+            return await  Details(id, "Delete");
 
         }
 
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Delete([FromRoute] int id, Department department)
+        public async Task<IActionResult> Delete([FromRoute] int id, Department department)
         {
             if (ModelState.IsValid)
             {
 
                 if (department.Id != id) { return BadRequest("Invalid department id"); }
                 _unitOfWork.DepartmentRepository.Delete(department);
-                var count = _unitOfWork.Complete();
+                var count = await _unitOfWork.CompleteAsync();
                 if (count > 0)
                 {
                     return RedirectToAction(nameof(Index));
