@@ -19,4 +19,10 @@
     <ProjectReference Include="..\company.PLL\company.PLL.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\Files\images\" />
+    <Folder Include="wwwroot\Files\documents\" />
+    <Folder Include="wwwroot\Files\videos\" />
+  </ItemGroup>
+
 </Project>

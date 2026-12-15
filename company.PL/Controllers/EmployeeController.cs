@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using company.DAL.Data.Migrations;
 using company.DAL.Models;
 using company.PL.Dtos;
+using company.PL.Helpers;
 using company.PLL.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
@@ -55,6 +57,13 @@ namespace company.PL.Controllers
         {
             if (ModelState.IsValid)
             {
+                if(Model.Image is not null)
+                {
+                   Model.ImageName = DocumentSettings.UploadFile(Model.Image, "images");
+                }
+
+
+
                 var Employee = _mapper.Map<Employee>(Model);
 
                  _unitOfWork.EmployeeRepository.Add(Employee);
@@ -108,6 +117,16 @@ namespace company.PL.Controllers
         {
             if (ModelState.IsValid)
             {
+                if(Model.ImageName is not null&& Model.Image is not null)
+                {
+                    DocumentSettings.DeleteFile("images", Model.ImageName);
+                    
+                }
+                if(Model.Image is not null)
+                {
+                   Model.ImageName = DocumentSettings.UploadFile(Model.Image, "images");
+                }
+                
                 // if (Model.Id != id) { return BadRequest("Invalid employee id"); }
                 var Employee = _mapper.Map<Employee>(Model);
                 Employee.Id = id;
@@ -161,6 +180,12 @@ namespace company.PL.Controllers
                 var count = _unitOfWork.Complete();
                 if (count > 0)
                 {
+                    if(employee.ImageName is not null)
+                    {
+                        DocumentSettings.DeleteFile("images", employee.ImageName);
+                    }
+
+
                     return RedirectToAction(nameof(Index));
                 }
 
