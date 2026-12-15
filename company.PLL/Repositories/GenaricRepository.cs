@@ -16,11 +16,41 @@ namespace company.PLL.Repositories
         {
             _Context = context;
         }
-        public void Add(T model)
+
+        public async Task<IEnumerable<T>> GetAllAsync()
         {
-            _Context.Set<T>().Add(model);
+            if (typeof(T) == typeof(Employee))
+            {
+                return (IEnumerable<T>)await _Context.Employees.Include(E => E.Department).ToListAsync();
+            }
+            return await _Context.Set<T>().ToListAsync();
+        }
+
+        public async Task<T?> GetAsync(int id)
+        {
+            if (typeof(T) == typeof(Employee))
+            {
+                return await _Context.Employees.Include(E => E.Department).FirstOrDefaultAsync(E => E.Id == id) as T;
+            }
+            return await _Context.Set<T>().FindAsync(id);
+        }
+
+
+
+
+        public async Task AddAsync(T model)
+        {
+            await _Context.Set<T>().AddAsync(model);
             
         }
+
+
+        public void Update(T model)
+        {
+            _Context.Set<T>().Update(model);
+
+        }
+
 
         public void Delete(T model)
         {
@@ -28,28 +58,9 @@ namespace company.PLL.Repositories
             
         }
 
-        public T? Get(int id)
-        {
-            if (typeof(T) == typeof(Employee))
-            {
-                return _Context.Employees.Include(E => E.Department).FirstOrDefault(E => E.Id == id) as T;
-            }
-            return _Context.Set<T>().Find(id);
-        }
+        
 
-        public IEnumerable<T> GetAll()
-        {
-            if(typeof(T) == typeof(Employee))
-            {
-                return (IEnumerable <T>) _Context.Employees.Include(E=>E.Department).ToList();
-            }
-            return _Context.Set<T>().ToList();
-        }
-
-        public void Update(T model)
-        {
-            _Context.Set<T>().Update(model);
-            
-        }
+      
+       
     }
 }

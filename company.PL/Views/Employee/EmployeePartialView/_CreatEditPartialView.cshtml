@@ -2,7 +2,7 @@
 @inject IUnitOfWork _unitOfWork
 
 @{
-    var Departments = new SelectList(_unitOfWork.DepartmentRepository.GetAll(), "Id", "Name");
+    var Departments = new SelectList(await _unitOfWork.DepartmentRepository.GetAllAsync(), "Id", "Name");
 }
 <div class="my-3">
     <label asp-for="Name" class="form-label"></label>

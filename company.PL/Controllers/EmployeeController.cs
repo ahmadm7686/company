@@ -24,19 +24,19 @@ namespace company.PL.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index(string? search)
+        public async Task<IActionResult> Index(string? search)
         {
             //reference from class can refer to object from child or something
             IEnumerable<Employee> employees;
 
             if (string.IsNullOrEmpty(search))
             {
-                 employees = _unitOfWork.EmployeeRepository.GetAll();
+                 employees = await _unitOfWork.EmployeeRepository.GetAllAsync();
 
             }
             else
             {
-                 employees = _unitOfWork.EmployeeRepository.GetByName(search);
+                 employees = await _unitOfWork.EmployeeRepository.GetByNameAsync(search);
             }     
 
             return View(employees);
@@ -53,7 +53,7 @@ namespace company.PL.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(CreateEmployeeDto Model)
+        public async Task <IActionResult> Create(CreateEmployeeDto Model)
         {
             if (ModelState.IsValid)
             {
@@ -66,8 +66,8 @@ namespace company.PL.Controllers
 
                 var Employee = _mapper.Map<Employee>(Model);
 
-                 _unitOfWork.EmployeeRepository.Add(Employee);
-                var count = _unitOfWork.Complete();
+                await _unitOfWork.EmployeeRepository.AddAsync(Employee);
+                var count = await _unitOfWork.CompleteAsync();
 
                 if (count > 0)
                 {
@@ -81,13 +81,13 @@ namespace company.PL.Controllers
         }
 
         [HttpGet]
-        public IActionResult Details(int? id, string viewName = "Details")
+        public async Task<IActionResult> Details(int? id, string viewName = "Details")
         {
             
 
             if (id == null) { return BadRequest("invalid id"); }
  
-            var Employee = _unitOfWork.EmployeeRepository.Get(id.Value);
+            var Employee = await _unitOfWork.EmployeeRepository.GetAsync(id.Value);
 
             if (Employee == null) { return NotFound(new { StatusCode = 404, Message = $"Employee with Id {id} is not found" }); }
 
@@ -95,7 +95,7 @@ namespace company.PL.Controllers
 
         }
         [HttpGet]
-        public IActionResult Edit(int? id)
+        public async Task <IActionResult> Edit(int? id)
         {
 
             //var departments = _departmentRepository.GetAll();
@@ -103,7 +103,7 @@ namespace company.PL.Controllers
 
             if (id == null) { return BadRequest("invalid id"); }
 
-            var Employee = _unitOfWork.EmployeeRepository.Get(id.Value);
+            var Employee = await _unitOfWork.EmployeeRepository.GetAsync(id.Value);
             if (Employee == null) { return BadRequest(new { statusCode = 404, message = $"Employee with Id {id} is not found" }); }
 
             var EmployeeDto = _mapper.Map<CreateEmployeeDto>(Employee);
@@ -113,7 +113,7 @@ namespace company.PL.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit([FromRoute] int id, CreateEmployeeDto Model)
+        public async Task<IActionResult> Edit([FromRoute] int id, CreateEmployeeDto Model)
         {
             if (ModelState.IsValid)
             {
@@ -132,7 +132,7 @@ namespace company.PL.Controllers
                 Employee.Id = id;
 
                 _unitOfWork.EmployeeRepository.Update(Employee);
-                var count = _unitOfWork.Complete();
+                var count = await _unitOfWork.CompleteAsync();
                 if (count > 0)
                 {
                     return RedirectToAction(nameof(Index));
@@ -145,7 +145,7 @@ namespace company.PL.Controllers
 
 
         [HttpGet]
-        public IActionResult Delete(int? id)
+        public async Task<IActionResult> Delete(int? id)
         {
             /*
             if (id == null) { return BadRequest("Invalid id"); }
@@ -154,14 +154,14 @@ namespace company.PL.Controllers
             if (department == null) { return NotFound("Department not found"); }
 
            */
-            return Details(id, "Delete");
+            return await Details(id, "Delete");
 
         }
 
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Delete([FromRoute] int id, Employee employee)
+        public async Task<IActionResult> Delete([FromRoute] int id, Employee employee)
         {
 
            /* var errors = ModelState
@@ -177,7 +177,7 @@ namespace company.PL.Controllers
 
                 if (employee.Id != id) { return BadRequest("Invalid employee id"); }
                 _unitOfWork.EmployeeRepository.Delete(employee);
-                var count = _unitOfWork.Complete();
+                var count = await _unitOfWork.CompleteAsync();
                 if (count > 0)
                 {
                     if(employee.ImageName is not null)
