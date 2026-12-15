@@ -11,6 +11,7 @@
 
 <form asp-action="Delete">
     <partial name="EmployeePartialView/_DeleteDetailsPartialView" model="Model" />
+    <input asp-for="ImageName" hidden/>
     <div>
         <input type="submit" value="Delete" class="btn btn-danger" />
         <a asp-action="Index" class="btn btn-light">Back to List</a>

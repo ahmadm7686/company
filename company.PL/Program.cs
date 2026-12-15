@@ -16,8 +16,9 @@ builder.Services.AddControllersWithViews();
 //builder.Services.AddScoped<IEmployeeRebository,EmployeeRebository>();
 builder.Services.AddAutoMapper(M => M.AddProfile(new EmployeeProfile())); 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+builder.Services.AddScoped<IScopedService, ScopedService>(); //per request
 /*
-builder.Services.AddScoped<IScopedService, ScopedService>(); //per request 
 builder.Services.AddSingleton<ISingeltonService, SingeltonService>();// per application
 builder.Services.AddTransient<ITransentService, TransentService>(); //per operation
 */
